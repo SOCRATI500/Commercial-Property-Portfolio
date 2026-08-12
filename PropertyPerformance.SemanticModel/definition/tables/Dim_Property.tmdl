@@ -1,0 +1,55 @@
+table Dim_Property
+	lineageTag: e464622e-bc91-4c6c-9d65-cd0161f7a9ab
+
+	column Property_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: f8b5a290-0a18-46cd-8d93-15520e99104d
+		summarizeBy: none
+		sourceColumn: Property_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Property_Name
+		dataType: string
+		lineageTag: 7532dc0f-be61-452b-ac40-dd4c931b3c60
+		summarizeBy: none
+		sourceColumn: Property_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Property_Type
+		dataType: string
+		lineageTag: bd1f42a9-06a1-4327-8a59-3bf9c9619e13
+		summarizeBy: none
+		sourceColumn: Property_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub_Market
+		dataType: string
+		lineageTag: d637752c-28b3-410c-b492-36330ad7867f
+		summarizeBy: none
+		sourceColumn: Sub_Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: e7e9c63c-d793-4391-b644-2e34a15e02a9
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Property = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-MS3G4AN\SQLEXPRESS", "PowerBI"),
+				    dbo_Dim_Property = Source{[Schema="dbo",Item="Dim_Property"]}[Data]
+				in
+				    dbo_Dim_Property
+
+	annotation PBI_ResultType = Table
+

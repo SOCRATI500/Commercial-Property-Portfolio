@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "10f05df69670602e5e10",
+  "position": {
+    "x": 873.490813648294,
+    "y": 0,
+    "z": 2000,
+    "height": 150,
+    "width": 250,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Portfolio_Performance"
+                    }
+                  },
+                  "Property": "Actual Rate per m2"
+                }
+              },
+              "queryRef": "Fact_Portfolio_Performance.Actual Rate per m2",
+              "nativeQueryRef": "Actual Rate per m2",
+              "format": "\"R\"#,0.00;-\"R\"#,0.00;\"R\"#,0.00"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_Portfolio_Performance"
+                  }
+                },
+                "Property": "Actual Rate per m2"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Fact_Portfolio_Performance.Actual Rate per m2"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4576914c1ecad6cde600",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Portfolio_Performance"
+              }
+            },
+            "Property": "Actual Rate per m2"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

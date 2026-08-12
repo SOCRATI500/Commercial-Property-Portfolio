@@ -1,0 +1,64 @@
+table Dim_Date
+	lineageTag: 9fd4d758-7894-47e1-bac8-9bb1459f640d
+
+	column Date_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c32e49a-d54d-4bad-8678-fe32cec37b81
+		summarizeBy: none
+		sourceColumn: Date_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Full_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6f2ad3a6-0dfe-41b4-8a4f-f6a981bef0b9
+		summarizeBy: none
+		sourceColumn: Full_Date
+
+		variation Variation
+			isDefault
+			relationship: bb231a5c-b3df-4bb6-9807-34c5bfde4e82
+			defaultHierarchy: LocalDateTable_5786b16f-983f-47c0-a9d0-2fbd49cf6b4c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 71568179-f50a-4bd7-be9a-c33e6a33a9c5
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 638e1d24-6f62-4e54-8c38-a53d31f26cd4
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Name
+		dataType: string
+		lineageTag: b781385a-e423-42df-b8ad-fa6a6b0ab87e
+		summarizeBy: none
+		sourceColumn: Month_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-MS3G4AN\SQLEXPRESS", "PowerBI"),
+				    dbo_Dim_Date = Source{[Schema="dbo",Item="Dim_Date"]}[Data]
+				in
+				    dbo_Dim_Date
+
+	annotation PBI_ResultType = Table
+

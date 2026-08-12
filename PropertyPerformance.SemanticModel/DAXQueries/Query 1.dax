@@ -1,0 +1,22 @@
+// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
+// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
+-- Step 1: Define the measure within the scope of this query
+-- Step 1: Define all your measures together under one block
+DEFINE
+    MEASURE Fact_Portfolio_Performance[Total Revenue] = 
+        SUM(Fact_Portfolio_Performance[Monthly_Revenue])
+        
+    MEASURE Fact_Portfolio_Performance[Occupied Area] = 
+        SUM(Fact_Portfolio_Performance[Occupied_M2])
+        
+    MEASURE Fact_Portfolio_Performance[Actual Rate per m2] = 
+        DIVIDE([Total Revenue], [Occupied Area], 0)
+
+-- Step 2: Test them all simultaneously in a single table output
+EVALUATE
+    SUMMARIZECOLUMNS(
+        "Revenue Metric", [Total Revenue],
+        "Occupied Area Metric", [Occupied Area],
+        "Actual Rate per m2 Metric", [Actual Rate per m2]
+    )
+

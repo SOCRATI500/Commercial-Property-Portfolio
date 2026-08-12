@@ -1,0 +1,17 @@
+relationship bb231a5c-b3df-4bb6-9807-34c5bfde4e82
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.Full_Date
+	toColumn: LocalDateTable_5786b16f-983f-47c0-a9d0-2fbd49cf6b4c.Date
+
+relationship e565354b-8fbf-4006-b546-1539a35ee602
+	fromColumn: Fact_Portfolio_Performance.Date_Key
+	toColumn: Dim_Date.Date_Key
+
+	annotation PBI_IsFromSource = FS
+
+relationship dce1771a-2bb4-4989-9b24-4a756ce4c3a0
+	fromColumn: Fact_Portfolio_Performance.Property_Key
+	toColumn: Dim_Property.Property_Key
+
+	annotation PBI_IsFromSource = FS
+

@@ -1,0 +1,105 @@
+table Fact_Portfolio_Performance
+	lineageTag: 77d0b32a-4f93-4dbe-a018-a2bfb0cc3e29
+
+	measure 'Total Revenue' = ```
+			
+			        SUM(Fact_Portfolio_Performance[Monthly_Revenue])
+			```
+		lineageTag: 1eb8f1dc-51d9-4520-977b-e3838d240220
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Occupied Area' = ```
+			
+			        SUM(Fact_Portfolio_Performance[Occupied_M2])
+			```
+		lineageTag: 32413fa7-3159-4f7b-8e61-b4c61fdcb292
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Actual Rate per m2' = ```
+			
+			        DIVIDE([Total Revenue], [Occupied Area], 0)
+			```
+		lineageTag: fca815a2-9ece-4ae9-855c-643b993c02b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Transaction_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 84e86e20-782d-4bf2-90c8-294171572bf0
+		summarizeBy: count
+		sourceColumn: Transaction_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Property_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 32b3984d-8927-4baa-8d4e-943be5ca2e40
+		summarizeBy: none
+		sourceColumn: Property_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: e42adc54-b063-454c-9e6f-ed3f9b499869
+		summarizeBy: none
+		sourceColumn: Date_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_M2
+		dataType: double
+		lineageTag: 823f5326-9396-47e1-8602-0db852322980
+		summarizeBy: sum
+		sourceColumn: Total_M2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Occupied_M2
+		dataType: double
+		lineageTag: 70abcece-48e0-432c-9f01-6189db9e70f2
+		summarizeBy: sum
+		sourceColumn: Occupied_M2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Monthly_Revenue
+		dataType: double
+		lineageTag: 030a0580-8842-43ab-a16e-e2d1a0e54f62
+		summarizeBy: sum
+		sourceColumn: Monthly_Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Target_Revenue
+		dataType: double
+		lineageTag: 2a0624ad-3d0e-421f-bdf0-83988229c381
+		summarizeBy: sum
+		sourceColumn: Target_Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Portfolio_Performance = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-MS3G4AN\SQLEXPRESS", "PowerBI"),
+				    dbo_Fact_Portfolio_Performance = Source{[Schema="dbo",Item="Fact_Portfolio_Performance"]}[Data]
+				in
+				    dbo_Fact_Portfolio_Performance
+
+	annotation PBI_ResultType = Table
+

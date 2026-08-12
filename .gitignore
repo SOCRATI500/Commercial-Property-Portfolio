@@ -1,0 +1,3 @@
+# Ignore local user layout settings and workspace caches
+.pbi/
+*.log
